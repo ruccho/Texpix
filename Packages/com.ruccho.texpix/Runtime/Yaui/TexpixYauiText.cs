@@ -31,7 +31,7 @@ namespace Texpix.Yaui
     public delegate void TexpixYauiGlyphModifier(Span<TexpixYauiGlyph> glyphs);
 
     /// <summary>
-    ///     A YAUI element that draws a Texpix pixel-font text: the counterpart of <see cref="TexpixText" /> for
+    ///     A YAUI content that draws a Texpix pixel-font text: the counterpart of <see cref="TexpixText" /> for
     ///     YAUI panels. Each glyph is an image primitive drawn by the <c>Hidden/Texpix/Yaui</c> shader, which decodes
     ///     the atlas per pixel like the uGUI shader.
     /// </summary>
@@ -45,7 +45,7 @@ namespace Texpix.Yaui
     /// </remarks>
     [ExecuteAlways]
     [AddComponentMenu("YAUI/Texpix Text")]
-    public sealed class TexpixYauiText : YauiElement, ITexpixText
+    public sealed class TexpixYauiText : YauiContent, ITexpixText
     {
         private static readonly List<TexpixQuad> SQuads = new();
         private static readonly List<TexpixQuad> SSpriteQuads = new();
@@ -233,13 +233,16 @@ namespace Texpix.Yaui
         private void ApplyMaterial()
         {
             _moduleId = ModuleId;
+            var element = Element;
+            if (element == null) return;
+
             if (_moduleId != 0)
             {
-                if (Material == s_Material) Material = null;
+                if (element.Material == s_Material) element.Material = null;
             }
-            else if (Material == null)
+            else if (element.Material == null)
             {
-                Material = SharedMaterial;
+                element.Material = SharedMaterial;
             }
         }
 
