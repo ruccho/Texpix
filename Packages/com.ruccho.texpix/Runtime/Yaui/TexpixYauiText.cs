@@ -59,7 +59,7 @@ namespace Texpix.Yaui
 
         [SerializeField] private TexpixFontAsset font;
         [SerializeField] [TextArea(3, 10)] private string text = "";
-        [SerializeField] private Color color = Color.white;
+        [SerializeField, ColorUsage(true, true)] private Color color = Color.white;
         [SerializeField] [Min(0.01f)] private float pixelScale = 1f;
         [SerializeField] private TexpixHorizontalAlignment horizontalAlignment = TexpixHorizontalAlignment.Left;
         [SerializeField] private TexpixVerticalAlignment verticalAlignment = TexpixVerticalAlignment.Top;
@@ -70,7 +70,7 @@ namespace Texpix.Yaui
         [SerializeField] private bool snapToPixelGrid = true;
         [SerializeField] private bool richText = true;
         [SerializeField] private TexpixOutlineMode outlineMode = TexpixOutlineMode.None;
-        [SerializeField] private Color outlineColor = Color.black;
+        [SerializeField, ColorUsage(true, true)] private Color outlineColor = Color.black;
         [SerializeField] private TexpixSpriteAsset spriteAsset;
 
         private readonly List<TexpixFontAsset> _subscribedFonts = new();
